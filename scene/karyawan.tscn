@@ -3,25 +3,7 @@
 [ext_resource type="Script" uid="uid://5kdt0bmdqpnu" path="res://script/karyawan.gd" id="1_qngjj"]
 [ext_resource type="Theme" uid="uid://djws7bmoe8i72" path="res://clean_dark.tres" id="2_rmc8f"]
 [ext_resource type="Script" uid="uid://dpow70hx4u1yn" path="res://script/search_box.gd" id="3_8ain7"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qngjj"]
-content_margin_left = 18.0
-content_margin_top = 18.0
-content_margin_right = 18.0
-content_margin_bottom = 18.0
-bg_color = Color(0.06746501, 0.08300286, 0.10895341, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.22352941, 0.27450982, 0.34117648, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0, 0, 0, 0.5019608)
-shadow_size = 12
-shadow_offset = Vector2(0, 4)
+[ext_resource type="Theme" uid="uid://dbyqyl1lcr4rr" path="res://bright_gold.tres" id="4_p7cra"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qngjj"]
 
@@ -132,7 +114,7 @@ text = "Divisi Distribusi : "
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 14.74
-theme_override_styles/panel = SubResource("StyleBoxFlat_qngjj")
+theme = ExtResource("4_p7cra")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainBody" unique_id=683784315]
 layout_mode = 2

@@ -31,5 +31,5 @@ window/stretch/aspect="expand"
 
 [gui]
 
-theme/custom="res://clean_dark.tres"
+theme/custom="uid://dbyqyl1lcr4rr"
 theme/custom_font="uid://b6gmvtbw5gm42"
