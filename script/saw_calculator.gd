@@ -1,21 +1,16 @@
 extends Node
 class_name SawCalculator
 
-const RESOURCE_FOLDER = "res://resources/"
-const USER_RESOURCE_FOLDER = "user://resources/"
-
 ## Menjalankan kalkulasi SAW dan mengembalikan Array terurut dari peringkat tertinggi
 func calculate_from_resources(custom_weights: Dictionary = {}, custom_types: Dictionary = {}) -> Array[Dictionary]:
-	var candidates: Array[CandidateData] = []
-	if not ProjectManager.active_project_dir.is_empty():
-		var project_resources_dir := ProjectManager.get_active_candidate_resources_dir()
-		candidates = load_all_resources(project_resources_dir)
-	else:
-		candidates = load_all_resources(USER_RESOURCE_FOLDER)
-		if candidates.is_empty():
-			candidates = load_all_resources(RESOURCE_FOLDER)
+	if ProjectManager.active_project_dir.is_empty():
+		push_warning("SawCalculator: Create or open a project before calculating rankings.")
+		return []
+
+	var project_resources_dir := ProjectManager.get_active_candidate_resources_dir()
+	var candidates := load_all_resources(project_resources_dir)
 	if candidates.is_empty():
-		push_warning("SawCalculator: Tidak ada file CandidateData (.tres) ditemukan.")
+		push_warning("SawCalculator: No candidate data found in the active project.")
 		return []
 		
 	return calculate_saw(candidates, custom_weights, custom_types)
@@ -29,7 +24,11 @@ func load_all_resources(folder_path: String) -> Array[CandidateData]:
 		for file_name in files:
 			if file_name.ends_with(".tres"):
 				var resource_path = folder_path.path_join(file_name)
-				var res = ResourceLoader.load(resource_path) as CandidateData
+				var res = ResourceLoader.load(
+					resource_path,
+					"",
+					ResourceLoader.CACHE_MODE_REPLACE
+				) as CandidateData
 				if res:
 					loaded_candidates.append(res)
 	return loaded_candidates

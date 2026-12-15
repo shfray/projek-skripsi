@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b00sa274qoatx" path="res://scene/kriteria.tscn" id="5_mv7ns"]
 [ext_resource type="PackedScene" uid="uid://cja17b33swhpe" path="res://scene/peringkat_karyawan.tscn" id="6_hmjlp"]
 [ext_resource type="PackedScene" uid="uid://cs7idwvw45jqo" path="res://scene/laporan.tscn" id="9_njdh1"]
+[ext_resource type="PackedScene" uid="uid://cdw6tlktp5to1" path="res://scene/karyawan_list.tscn" id="10_karyawan_list"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vd6n"]
 content_margin_left = 18.0
@@ -22,8 +23,6 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.22352941, 0.27450982, 0.34117648, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 shadow_color = Color(0, 0, 0, 0.5019608)
@@ -142,8 +141,9 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 7.5
 script = ExtResource("2_bo221")
 menu_utama = ExtResource("3_mv7ns")
-menu_profil_karyawan = ExtResource("4_2jaex")
+menu_profil_karyawan = ExtResource("10_karyawan_list")
 menu_data_karyawan = ExtResource("4_5vd6n")
+menu_edit_profil_karyawan = ExtResource("4_2jaex")
 menu_peringkat_karyawan = ExtResource("6_hmjlp")
 menu_kriteria = ExtResource("5_mv7ns")
 menu_laporan = ExtResource("9_njdh1")
