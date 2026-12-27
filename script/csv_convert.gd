@@ -1,22 +1,20 @@
 extends Node
 class_name CsvConverter
 
-const LEGACY_RESOURCE_FOLDER = "user://resources/"
-
 ## Fungsi dinamis yang dipanggil saat user memilih file CSV dari FileDialog
 func import_from_path(file_path: String) -> bool:
+	if ProjectManager.active_project_dir.is_empty():
+		push_error("CsvConverter: Create or open a project before importing candidate data.")
+		return false
 	if not FileAccess.file_exists(file_path):
 		push_error("CsvConverter: File tidak ditemukan -> " + file_path)
 		return false
 		
 	var candidates_data = load_candidates_from_csv(file_path)
 	if candidates_data.size() > 0:
-		var output_folder := LEGACY_RESOURCE_FOLDER
-		var candidate_csv_path := ""
-		if not ProjectManager.active_project_dir.is_empty():
-			output_folder = ProjectManager.get_active_candidate_resources_dir()
-			candidate_csv_path = ProjectManager.get_active_candidate_csv_path()
-		if not candidate_csv_path.is_empty() and not save_candidates_to_csv(candidates_data, candidate_csv_path):
+		var output_folder := ProjectManager.get_active_candidate_resources_dir()
+		var candidate_csv_path := ProjectManager.get_active_candidate_csv_path()
+		if not save_candidates_to_csv(candidates_data, candidate_csv_path):
 			return false
 		return convert_data_to_resources(candidates_data, output_folder)
 		
@@ -26,6 +24,7 @@ func load_candidates_from_csv(file_path: String) -> Array:
 	var parsed_data: Array = []
 	var file = FileAccess.open(file_path, FileAccess.READ)
 	if not file:
+		push_error("CsvConverter: Cannot open candidate CSV: " + file_path)
 		return parsed_data
 		
 	var headers = file.get_csv_line() 

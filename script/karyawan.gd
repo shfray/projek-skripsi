@@ -41,6 +41,9 @@ func _setup_file_dialog() -> void:
 	add_child(file_dialog)
 
 func _on_tambah_data_pressed() -> void:
+	if ProjectManager.active_project_dir.is_empty():
+		push_warning("Karyawan: Create or open a project before importing candidate data.")
+		return
 	file_dialog.popup_centered(Vector2i(700, 500))
 
 func _on_file_selected(path: String) -> void:
@@ -58,10 +61,20 @@ func _on_file_selected(path: String) -> void:
 				if converter.import_from_path(csv_path):
 					load_and_display_data()
 		"tres":
+			if ProjectManager.active_project_dir.is_empty():
+				push_warning("Karyawan: Create or open a project before importing candidate data.")
+				return
 			var res = ResourceLoader.load(path) as CandidateData
 			if res:
-				all_candidates.append(res)
-				populate_table(all_candidates)
+				var resources_dir := ProjectManager.get_active_candidate_resources_dir()
+				var resource_path := resources_dir.path_join(
+					"kandidat_import_" + str(Time.get_ticks_usec()) + ".tres"
+				)
+				var save_error := ResourceSaver.save(res, resource_path)
+				if save_error != OK:
+					push_error("Karyawan: Cannot save imported candidate: " + error_string(save_error))
+					return
+				load_and_display_data()
 		_:
 			push_warning("Format file tidak didukung: " + ext)
 
@@ -70,9 +83,7 @@ func load_and_display_data() -> void:
 		var project_resources_dir := ProjectManager.get_active_candidate_resources_dir()
 		all_candidates = _load_candidates_from_folder(project_resources_dir)
 	else:
-		all_candidates = _load_candidates_from_folder("user://resources/")
-		if all_candidates.is_empty():
-			all_candidates = _load_candidates_from_folder("res://resources/")
+		all_candidates.clear()
 	populate_table(all_candidates)
 
 func _load_candidates_from_folder(folder_path: String) -> Array[CandidateData]:
@@ -83,7 +94,11 @@ func _load_candidates_from_folder(folder_path: String) -> Array[CandidateData]:
 			var clean_filename = file_name.trim_suffix(".remap")
 			if clean_filename.ends_with(".tres"):
 				var resource_path = folder_path.path_join(clean_filename)
-				var candidate = ResourceLoader.load(resource_path) as CandidateData
+				var candidate = ResourceLoader.load(
+					resource_path,
+					"",
+					ResourceLoader.CACHE_MODE_REPLACE
+				) as CandidateData
 				if candidate:
 					candidates.append(candidate)
 	return candidates

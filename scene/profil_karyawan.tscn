@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://34mdh4i7s2g7"]
 
 [ext_resource type="Texture2D" uid="uid://ck0fk1futa6x1" path="res://ui icon assets/add-user.png" id="1_plyey"]
+[ext_resource type="Script" uid="uid://bv1whv1utx3cm" path="res://script/profil_karyawan.gd" id="1_profile"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n44kp"]
 corner_radius_top_left = 120
@@ -24,6 +25,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+script = ExtResource("1_profile")
 
 [node name="HeaderCard" type="HBoxContainer" parent="." unique_id=1999114750]
 layout_mode = 2
@@ -72,6 +74,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 text = "Edit Profil"
+
+[node name="BackButton" type="Button" parent="HeaderCard/ColorRect2/PanelContainer/HBoxContainer" unique_id=405064254]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "Kembali"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1436195073]
 layout_mode = 2
