@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://dbyqyl1lcr4rr"]
 
+[ext_resource type="FontFile" uid="uid://b6gmvtbw5gm42" path="res://Font/JetBrainsMono-2.304/fonts/ttf/JetBrainsMono-Regular.ttf" id="1_4dbwv"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i5jf3"]
 content_margin_left = 18.0
 content_margin_top = 18.0
@@ -3432,16 +3434,24 @@ AcceptDialog/constants/buttons_separation = 12
 AcceptDialog/styles/panel = SubResource("StyleBoxFlat_i5jf3")
 BadgePanel/base_type = &"PanelContainer"
 BadgePanel/styles/panel = SubResource("StyleBoxFlat_g2sdt")
+Button/colors/font_color = Color(0.39507106, 0.32476258, 0.02198242, 1)
 Button/colors/font_disabled_color = Color(0.9955804, 0.99558026, 0.99558026, 0.5019608)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
 Button/colors/font_pressed_color = Color(0.96862745, 0.98039216, 1, 1)
-Button/colors/icon_disabled_color = Color(0.05764687, 0.3620707, 0.40364593, 1)
+Button/colors/icon_disabled_color = Color(0.74910367, 0.58741343, 0.07406334, 1)
 Button/colors/icon_focus_color = Color(0.96862745, 0.98039216, 1, 1)
 Button/colors/icon_hover_color = Color(0.96862745, 0.98039216, 1, 1)
 Button/colors/icon_hover_pressed_color = Color(0.96862745, 0.98039216, 1, 1)
-Button/colors/icon_normal_color = Color(0.78431374, 0.8235294, 0.8784314, 1)
-Button/colors/icon_pressed_color = Color(0.96862745, 0.98039216, 1, 1)
+Button/colors/icon_normal_color = Color(0.38445997, 0.56030875, 0.95646054, 1)
+Button/colors/icon_pressed_color = Color(0, 0, 0, 1)
+Button/constants/align_to_largest_stylebox = 0
 Button/constants/h_separation = 8
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/fonts/font = ExtResource("1_4dbwv")
 Button/icons/icon = null
 Button/styles/disabled = SubResource("StyleBoxFlat_4rfoy")
 Button/styles/focus = SubResource("StyleBoxFlat_2swmo")
@@ -3746,7 +3756,7 @@ ItemList/styles/hovered_selected_focus = SubResource("StyleBoxFlat_2peoa")
 ItemList/styles/panel = SubResource("StyleBoxFlat_y68kd")
 ItemList/styles/selected = SubResource("StyleBoxFlat_p7a1h")
 ItemList/styles/selected_focus = SubResource("StyleBoxFlat_5f65c")
-Label/colors/font_color = Color(0.96862745, 0.98039216, 1, 1)
+Label/colors/font_color = Color(0.35073018, 0.26954785, 0.019282479, 1)
 Label/colors/font_shadow_color = Color(1, 1, 1, 0)
 Label/font_sizes/font_size = 15
 LineEdit/colors/caret_color = Color(0.43137255, 0.65882355, 0.99607843, 1)

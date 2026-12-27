@@ -33,6 +33,7 @@ func _on_add_data_pressed() -> void:
 	if ProjectManager.active_project_dir.is_empty():
 		push_warning("KaryawanList: Create or open a project before importing candidate data.")
 		return
+	print(edit_candidate_requested)
 	file_dialog.popup_centered(Vector2i(700, 500))
 
 func _on_file_selected(path: String) -> void:

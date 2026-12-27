@@ -47,6 +47,7 @@ func refresh_projects() -> void:
 		project_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		project_button.toggle_mode = true
 		project_button.pressed.connect(_select_project.bind(project, project_button))
+		project_button.gui_input.connect(_on_project_button_gui_input.bind(project, project_button))
 		project_list.add_child(project_button)
 		project_buttons.append(project_button)
 
@@ -57,6 +58,12 @@ func _select_project(project: Dictionary, selected_button: Button) -> void:
 	open_button.disabled = false
 	delete_button.disabled = false
 	status_label.text = "Selected: " + str(project["name"])
+
+func _on_project_button_gui_input(event: InputEvent, project: Dictionary, button: Button) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and event.double_click:
+		_select_project(project, button)
+		button.accept_event()
+		_open_selected_project()
 
 func _open_selected_project() -> void:
 	if selected_project.is_empty():
